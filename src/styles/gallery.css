@@ -174,17 +174,147 @@ h1 {
 }
 .frame[aria-current="false"] img { opacity: .82; }
 
-#download {
+.arrow-fill-btn {
+  --fill-ease: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --fill-duration: 450ms;
+  --icon-circle: 38px;
+  --icon-right: 7px;
+  --circle-inset-y: calc((100% - var(--icon-circle)) / 2);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
   height: 52px;
-  padding: 0 21px 0 23px;
-  border-radius: 30px;
-  background: #fff;
-  color: #151514;
+  width: fit-content;
+  min-width: fit-content;
+  padding: 0 calc(var(--icon-circle) + var(--icon-right) + 16px) 0 24px;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 26%);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font-size: 15px;
-  font-weight: 750;
-  gap: 11px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-rendering: geometricPrecision;
+  transition: transform 180ms var(--ease);
 }
-#download .down { margin-left: 3px; stroke-width: 2.2; }
+.arrow-fill-btn:active { transform: scale(.96); }
+
+.arrow-fill-label {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1px;
+}
+
+.arrow-fill-bg {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: var(--btn-fill-bg);
+  inset: var(--circle-inset-y) var(--icon-right) var(--circle-inset-y) calc(100% - var(--icon-right) - var(--icon-circle));
+}
+
+.arrow-fill-label-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--icon-circle) + var(--icon-right) + 16px) 0 24px;
+  color: var(--btn-fill-text);
+  pointer-events: none;
+  clip-path: inset(var(--circle-inset-y) var(--icon-right) var(--circle-inset-y) calc(100% - var(--icon-right) - var(--icon-circle)) round 9999px);
+}
+.arrow-fill-label-overlay > span {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1px;
+  white-space: nowrap;
+}
+
+.arrow-fill-circle {
+  position: absolute;
+  right: var(--icon-right);
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-circle);
+  height: var(--icon-circle);
+  transform: translateY(-50%);
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--btn-fill-bg);
+  color: var(--btn-arrow);
+  pointer-events: none;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+
+.arrow-fill-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  transform-origin: center;
+}
+
+.arrow-fill-btn[data-icon-dir="down"] .arrow-fill-icon-in {
+  transform: translate(-50%, -170%) scale(0);
+}
+.arrow-fill-btn[data-icon-dir="down"] .arrow-fill-icon-out {
+  transform: translate(-50%, -50%) scale(1);
+}
+.arrow-fill-btn[data-icon-dir="right"] .arrow-fill-icon-in {
+  transform: translate(-170%, -50%) scale(0);
+}
+.arrow-fill-btn[data-icon-dir="right"] .arrow-fill-icon-out {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.arrow-fill-btn[data-ready="true"] .arrow-fill-bg {
+  transition: inset var(--fill-duration) var(--fill-ease), background-color var(--fill-duration) var(--fill-ease);
+}
+.arrow-fill-btn[data-ready="true"] .arrow-fill-label-overlay {
+  transition: clip-path var(--fill-duration) var(--fill-ease), color var(--fill-duration) var(--fill-ease);
+}
+.arrow-fill-btn[data-ready="true"] .arrow-fill-circle {
+  transition: background-color var(--fill-duration) var(--fill-ease), color var(--fill-duration) var(--fill-ease);
+}
+.arrow-fill-btn[data-ready="true"] .arrow-fill-icon {
+  transition: transform var(--fill-duration) var(--fill-ease);
+}
+
+.arrow-fill-btn[data-filled="true"] .arrow-fill-bg {
+  inset: 0;
+  background: var(--btn-fill-bg-hover);
+}
+.arrow-fill-btn[data-filled="true"] .arrow-fill-label-overlay {
+  color: var(--btn-fill-text-hover);
+  clip-path: inset(0 0 0 0 round 9999px);
+}
+.arrow-fill-btn[data-filled="true"] .arrow-fill-circle {
+  background: var(--btn-fill-bg-hover);
+  color: var(--btn-arrow-hover);
+}
+.arrow-fill-btn[data-filled="true"] .arrow-fill-icon-in {
+  transform: translate(-50%, -50%) scale(1);
+}
+.arrow-fill-btn[data-filled="true"][data-icon-dir="down"] .arrow-fill-icon-out {
+  transform: translate(-50%, 70%) scale(0);
+}
+.arrow-fill-btn[data-filled="true"][data-icon-dir="right"] .arrow-fill-icon-out {
+  transform: translate(70%, -50%) scale(0);
+}
 
 .menu {
   position: absolute;
@@ -341,7 +471,27 @@ h3 { gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
   .control:hover, .control[aria-expanded="true"] { background: #ffffff2b; border-color: #ffffff80; }
   .light-art .control:not(#download):is(:hover, [aria-expanded="true"]) { background: rgb(20 19 18 / 75%); }
   .menu :is(button, a):hover { background: #ffffff15; }
-  #download:hover { background: #e8e7e4; }
+  .arrow-fill-btn:hover .arrow-fill-bg {
+    inset: 0;
+    background: var(--btn-fill-bg-hover);
+  }
+  .arrow-fill-btn:hover .arrow-fill-label-overlay {
+    color: var(--btn-fill-text-hover);
+    clip-path: inset(0 0 0 0 round 9999px);
+  }
+  .arrow-fill-btn:hover .arrow-fill-circle {
+    background: var(--btn-fill-bg-hover);
+    color: var(--btn-arrow-hover);
+  }
+  .arrow-fill-btn:hover .arrow-fill-icon-in {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .arrow-fill-btn[data-icon-dir="down"]:hover .arrow-fill-icon-out {
+    transform: translate(-50%, 70%) scale(0);
+  }
+  .arrow-fill-btn[data-icon-dir="right"]:hover .arrow-fill-icon-out {
+    transform: translate(70%, -50%) scale(0);
+  }
   .frame:hover img, .tiles button:hover img { opacity: 1; filter: brightness(1.2); }
   .frame:hover { transform: translateY(-3px); }
 }
@@ -351,7 +501,16 @@ h3 { gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
   .filmstrip { gap: 15px; }
   .frames { gap: 11px; }
   h1 { font-size: 32px; }
-  #download { padding-inline: 16px; gap: 8px; height: 46px; font-size: 14px; }
+  #download {
+    --icon-circle: 34px;
+    --icon-right: 6px;
+    height: 46px;
+    padding: 0 calc(var(--icon-circle) + var(--icon-right) + 12px) 0 19px;
+    font-size: 14px;
+  }
+  #download .arrow-fill-label-overlay {
+    padding: 0 calc(var(--icon-circle) + var(--icon-right) + 12px) 0 19px;
+  }
 }
 
 @media (max-width: 920px) {
@@ -380,8 +539,16 @@ h3 { gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
   .frame { flex: 1; max-width: 112px; width: auto; min-width: 0; aspect-ratio: 1.25; border-radius: 7px; }
   .frame img { position: absolute; inset: 0; }
   .frame[aria-current="true"]::after { inset: -4px; border-radius: 10px; }
-  #download { height: 44px; font-size: 13px; padding-inline: 14px; gap: 7px; }
-  #download .down { margin-left: 0; }
+  #download {
+    --icon-circle: 32px;
+    --icon-right: 6px;
+    height: 44px;
+    font-size: 13px;
+    padding: 0 calc(var(--icon-circle) + var(--icon-right) + 11px) 0 16px;
+  }
+  #download .arrow-fill-label-overlay {
+    padding: 0 calc(var(--icon-circle) + var(--icon-right) + 11px) 0 16px;
+  }
   h1 { font-size: clamp(25px, 7.4vw, 36px); }
   .caption p { font-size: 12px; gap: 6px; }
   .tiles { gap: 16px 12px; }
@@ -409,7 +576,6 @@ h3 { gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
   .scheme-row h3 { font-size: 15px; }
   .scheme-row .palette i { width: 9px; height: 9px; }
   :root { --gutter: 14px; }
-  #download .down { display: none; }
   #scheme { padding-inline: 6px; gap: 4px; font-size: 12px; line-height: 1.1; }
   .brand { font-size: 17px; }
   .filmstrip { gap: 10px; }
@@ -432,8 +598,16 @@ h3 { gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
   h1 { font-size: 22px; }
   .caption p { font-size: 12px; }
   .save { width: 25%; display: flex; justify-content: flex-end; }
-  #download { font-size: 0; gap: 0; padding: 0; width: 44px; height: 44px; }
-  #download .down { display: none; }
+  #download {
+    --icon-circle: 36px;
+    --icon-right: 3px;
+    font-size: 0;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+  }
+  #download .arrow-fill-label,
+  #download .arrow-fill-label-overlay { display: none; }
   .menu { max-height: calc(100dvh - 90px); }
 }
 

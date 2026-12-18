@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   IconCheck,
-  IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
   IconCopy,
@@ -12,6 +11,7 @@ import {
   IconExternalLink,
 } from '@tabler/icons-react';
 import { assetPath, type Scheme, type Work } from '../data/collection';
+import { ArrowFillButton } from './ui/arrow-fill-button';
 
 interface FooterProps {
   activeScheme: Scheme;
@@ -129,19 +129,17 @@ export function Footer({
           }
         }}
       >
-        <button
+        <ArrowFillButton
           ref={downloadTriggerRef}
           id="download"
-          type="button"
-          className="control"
+          btnText="Download"
+          active={downloadsOpen}
           aria-expanded={downloadsOpen}
           aria-controls="downloads"
+          icon={<IconDownload size={18} stroke={2} aria-hidden="true" />}
+          iconDirection="down"
           onClick={onToggleDownloads}
-        >
-          <IconDownload size={19} aria-hidden="true" />
-          <span>Download</span>
-          <IconChevronDown size={16} className="down" aria-hidden="true" />
-        </button>
+        />
 
         <AnimatePresence>
           {downloadsOpen && (
