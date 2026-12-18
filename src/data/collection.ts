@@ -6,7 +6,6 @@ export interface Work {
   source: string;
   focus: number;
   alt: string;
-  hasIntro: boolean;
 }
 
 export interface Scheme {

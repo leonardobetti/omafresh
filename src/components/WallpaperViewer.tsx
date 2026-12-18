@@ -29,7 +29,6 @@ export function WallpaperViewer({ themeId, workId }: WallpaperViewerProps) {
   const [openMenu, setOpenMenu] = useState<'schemes' | 'downloads' | null>(null);
   const [gridOpen, setGridOpen] = useState(false);
   const [clean, setClean] = useState(false);
-  const [introPlaying, setIntroPlaying] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
@@ -41,7 +40,6 @@ export function WallpaperViewer({ themeId, workId }: WallpaperViewerProps) {
 
   const navigateTo = useCallback(
     (scheme: Scheme, work: Work) => {
-      setIntroPlaying(false);
       setImageError(false);
       void navigate({
         to: '/$themeId/$workId',
@@ -74,9 +72,8 @@ export function WallpaperViewer({ themeId, workId }: WallpaperViewerProps) {
     }
   }, []);
 
-  // Reset intro & error state when work changes
+  // Reset error state when work changes
   useEffect(() => {
-    setIntroPlaying(false);
     setImageError(false);
   }, [activeWork.id]);
 
@@ -156,9 +153,6 @@ export function WallpaperViewer({ themeId, workId }: WallpaperViewerProps) {
       } else if (event.key.toLowerCase() === 'f' && !event.repeat) {
         event.preventDefault();
         toggleClean(!clean);
-      } else if (event.key.toLowerCase() === 'i' && !event.repeat && activeWork.hasIntro) {
-        event.preventDefault();
-        setIntroPlaying((prev) => !prev);
       } else if (event.key.toLowerCase() === 'g' && !event.repeat) {
         event.preventDefault();
         setOpenMenu(null);
@@ -168,7 +162,7 @@ export function WallpaperViewer({ themeId, workId }: WallpaperViewerProps) {
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [gridOpen, openMenu, clean, activeWork.hasIntro, stepWork, toggleClean]);
+  }, [gridOpen, openMenu, clean, stepWork, toggleClean]);
 
   return (
     <>
@@ -235,25 +229,6 @@ export function WallpaperViewer({ themeId, workId }: WallpaperViewerProps) {
           </motion.picture>
         </AnimatePresence>
 
-        <AnimatePresence>
-          {introPlaying && activeWork.hasIntro && (
-            <motion.video
-              key={`intro-${activeWork.id}`}
-              className="intro-video"
-              src={assetPath(`intros/${activeWork.id}.mp4`)}
-              muted
-              playsInline
-              autoPlay
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onEnded={() => setIntroPlaying(false)}
-              onError={() => setIntroPlaying(false)}
-            />
-          )}
-        </AnimatePresence>
-
         <div className="shade" />
 
         <Header
@@ -267,9 +242,6 @@ export function WallpaperViewer({ themeId, workId }: WallpaperViewerProps) {
           }
           onCloseMenus={() => setOpenMenu(null)}
           onSelectScheme={(scheme) => navigateTo(scheme, scheme.works[0])}
-          hasIntro={activeWork.hasIntro}
-          introPlaying={introPlaying}
-          onToggleIntro={() => setIntroPlaying((prev) => !prev)}
           onOpenGrid={() => {
             setOpenMenu(null);
             setGridOpen(true);

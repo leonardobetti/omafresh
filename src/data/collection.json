@@ -13,24 +13,21 @@
         "name": "Horizon",
         "source": "/home/leonardobetti/code/omarchy-tycho/backgrounds/wallpaper-tycho1.jpg",
         "focus": 50,
-        "alt": "Minimalist pastel landscape in warm Tycho tones",
-        "hasIntro": true
+        "alt": "Minimalist pastel landscape in warm Tycho tones"
       },
       {
         "id": "tycho-iso50",
         "name": "ISO50",
         "source": "/home/leonardobetti/code/omarchy-tycho/backgrounds/wallpaper-tycho2.jpeg",
         "focus": 50,
-        "alt": "Geometric pastel composition inspired by ISO50",
-        "hasIntro": true
+        "alt": "Geometric pastel composition inspired by ISO50"
       },
       {
         "id": "tycho-epoch",
         "name": "Epoch",
         "source": "/home/leonardobetti/code/omarchy-tycho/backgrounds/wallpaper-tycho3.jpeg",
         "focus": 50,
-        "alt": "Ambient sunset silhouette in muted earth tones",
-        "hasIntro": true
+        "alt": "Ambient sunset silhouette in muted earth tones"
       }
     ]
   },
@@ -48,24 +45,21 @@
         "name": "Rainy City",
         "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/01-rainy-city.jpg",
         "focus": 50,
-        "alt": "Rain-slicked cyberpunk street glowing with neon teal and magenta",
-        "hasIntro": true
+        "alt": "Rain-slicked cyberpunk street glowing with neon teal and magenta"
       },
       {
         "id": "br-rain-alley",
         "name": "Rain Alley",
         "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/02-rain-alley.png",
         "focus": 50,
-        "alt": "Neon-lit rain alley in deep cyberpunk teal and magenta tones",
-        "hasIntro": true
+        "alt": "Neon-lit rain alley in deep cyberpunk teal and magenta tones"
       },
       {
         "id": "br-megacity-aerial",
         "name": "Megacity Aerial",
         "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/03-megacity-aerial.png",
         "focus": 50,
-        "alt": "Aerial view over a futuristic neon megacity at night",
-        "hasIntro": true
+        "alt": "Aerial view over a futuristic neon megacity at night"
       }
     ]
   }

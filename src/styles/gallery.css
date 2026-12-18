@@ -37,10 +37,10 @@
     -webkit-tap-highlight-color: transparent;
   }
   :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-  img, svg, video { display: block; flex-shrink: 0; }
+  img, svg { display: block; flex-shrink: 0; }
 }
 
-main, .scene, .shade, .intro-video { position: fixed; inset: 0; }
+main, .scene, .shade { position: fixed; inset: 0; }
 main { isolation: isolate; touch-action: pan-y pinch-zoom; }
 
 .scene { z-index: -2; user-select: none; }
@@ -48,14 +48,6 @@ main { isolation: isolate; touch-action: pan-y pinch-zoom; }
   width: 100%; height: 100%;
   object-fit: cover;
   object-position: var(--focus) center;
-}
-
-.intro-video {
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
 }
 
 .shade {
@@ -113,10 +105,6 @@ nav { gap: 12px; }
 }
 .control.circle { width: 44px; padding: 0; flex-shrink: 0; }
 .control:active, .frame:active { transform: scale(.96); }
-.control[data-playing="true"] {
-  background: rgb(255 255 255 / 20%);
-  border-color: rgb(255 255 255 / 55%);
-}
 
 .picker, .save { position: relative; }
 #scheme { padding: 0 16px 0 19px; gap: 13px; }
@@ -380,11 +368,11 @@ h3 { gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
   .library-bar { grid-template-columns: 1fr auto; row-gap: 14px; padding-bottom: 12px; }
   .library-bar .mode-filter { grid-column: 1 / -1; grid-row: 2; }
   :root { --gutter: 20px; --top: max(18px, env(safe-area-inset-top)); --bottom: max(30px, env(safe-area-inset-bottom)); }
-  #grid span, #intro-btn span { display: none; }
+  #grid span { display: none; }
   .brand { font-size: 19px; }
   nav { gap: 8px; }
   .control, .control.circle { height: 40px; }
-  #grid, #intro-btn, .control.circle { width: 40px; padding: 0; }
+  #grid, .control.circle { width: 40px; padding: 0; }
   #scheme { padding-inline: 12px; font-size: 13px; gap: 8px; }
   .palette i { width: 13px; height: 13px; }
   .filmstrip { gap: 14px; width: 100%; max-width: 510px; }
@@ -405,7 +393,7 @@ h3 { gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
 @media (max-width: 450px) {
   .scheme-row a, .scheme-row .copy-cmd-btn { font-size: 12px; gap: 4px; }
   .scheme-row h3 { gap: 8px; }
-  header { grid-template-columns: auto minmax(0, 1fr) 128px; column-gap: 6px; }
+  header { grid-template-columns: auto minmax(0, 1fr) 86px; column-gap: 6px; }
   nav { gap: 4px; }
   .picker { translate: none; justify-self: center; max-width: 100%; }
   #scheme { width: 100%; padding-inline: 9px; gap: 6px; font-size: 12px; }

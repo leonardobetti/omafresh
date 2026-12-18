@@ -6,8 +6,6 @@ import {
   IconChevronDown,
   IconLayoutGrid,
   IconMaximize,
-  IconPlayerPlay,
-  IconPlayerStop,
 } from '@tabler/icons-react';
 import type { Scheme } from '../data/collection';
 import { Swatches } from './Swatches';
@@ -22,9 +20,6 @@ interface HeaderProps {
   onToggleSchemes: () => void;
   onCloseMenus: () => void;
   onSelectScheme: (scheme: Scheme) => void;
-  hasIntro: boolean;
-  introPlaying: boolean;
-  onToggleIntro: () => void;
   onOpenGrid: () => void;
   onEnterClean: () => void;
   clean: boolean;
@@ -41,9 +36,6 @@ export function Header({
   onToggleSchemes,
   onCloseMenus,
   onSelectScheme,
-  hasIntro,
-  introPlaying,
-  onToggleIntro,
   onOpenGrid,
   onEnterClean,
   clean,
@@ -138,26 +130,6 @@ export function Header({
       </div>
 
       <nav aria-label="View options">
-        {hasIntro && (
-          <button
-            id="intro-btn"
-            type="button"
-            className="control"
-            data-playing={introPlaying}
-            aria-pressed={introPlaying}
-            aria-label={introPlaying ? 'Stop theme intro' : 'Play theme intro'}
-            title={introPlaying ? 'Stop intro (I)' : 'Play intro (I)'}
-            onClick={onToggleIntro}
-          >
-            {introPlaying ? (
-              <IconPlayerStop size={17} aria-hidden="true" />
-            ) : (
-              <IconPlayerPlay size={17} aria-hidden="true" />
-            )}
-            <span>{introPlaying ? 'Stop' : 'Intro'}</span>
-          </button>
-        )}
-
         <button
           id="grid"
           type="button"
