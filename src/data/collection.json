@@ -80,11 +80,11 @@
         "alt": "Sumi-e Mount Fuji and pagoda framed by crimson maple leaves and a vermilion sun"
       },
       {
-        "id": "kurenai-sakura-pagoda",
-        "name": "Sakura Pagoda",
-        "source": "/home/leonardobetti/code/omarchy-kurenai/backgrounds/02-sakura-pagoda.jpg",
-        "focus": 68,
-        "alt": "Chureito Pagoda and Mount Fuji framed by blooming sakura cherry blossoms at sunset"
+        "id": "kurenai-crimson-torii",
+        "name": "Crimson Torii",
+        "source": "/home/leonardobetti/code/omarchy-kurenai/backgrounds/02-crimson-torii.jpg",
+        "focus": 35,
+        "alt": "Sumi-e floating Torii gate in a misty lake framed by crimson maple leaves and a vermilion sun"
       }
     ]
   }
