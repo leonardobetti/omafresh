@@ -1,0 +1,64 @@
+[
+  {
+    "id": "tycho",
+    "name": "Tycho",
+    "repo": "https://github.com/leonardobetti/omarchy-tycho",
+    "installCmd": "omarchy theme install https://github.com/leonardobetti/omarchy-tycho",
+    "light": false,
+    "background": "#1e2125",
+    "colors": ["#b4756b", "#c17a6a", "#c6896b", "#706b82", "#9b826b"],
+    "works": [
+      {
+        "id": "tycho-horizon",
+        "name": "Horizon",
+        "source": "/home/leonardobetti/code/omarchy-tycho/backgrounds/wallpaper-tycho1.jpg",
+        "focus": 50,
+        "alt": "Minimalist pastel landscape in warm Tycho tones",
+        "hasIntro": true
+      },
+      {
+        "id": "tycho-iso50",
+        "name": "ISO50",
+        "source": "/home/leonardobetti/code/omarchy-tycho/backgrounds/wallpaper-tycho2.jpeg",
+        "focus": 50,
+        "alt": "Geometric pastel composition inspired by ISO50",
+        "hasIntro": true
+      },
+      {
+        "id": "tycho-epoch",
+        "name": "Epoch",
+        "source": "/home/leonardobetti/code/omarchy-tycho/backgrounds/wallpaper-tycho3.jpeg",
+        "focus": 50,
+        "alt": "Ambient sunset silhouette in muted earth tones",
+        "hasIntro": true
+      }
+    ]
+  },
+  {
+    "id": "blade-runner-2099",
+    "name": "Blade Runner 2099",
+    "repo": "https://github.com/leonardobetti/omarchy-blade-runner-2099",
+    "installCmd": "omarchy theme install https://github.com/leonardobetti/omarchy-blade-runner-2099",
+    "light": false,
+    "background": "#141A28",
+    "colors": ["#72E7CC", "#FF2870", "#FF876D", "#F0B040", "#3878D0"],
+    "works": [
+      {
+        "id": "br-rainy-city",
+        "name": "Rainy City",
+        "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/01-rainy-city.jpg",
+        "focus": 50,
+        "alt": "Rain-slicked cyberpunk street glowing with neon teal and magenta",
+        "hasIntro": true
+      },
+      {
+        "id": "br-megacity-aerial",
+        "name": "Megacity Aerial",
+        "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/02-megacity-aerial.png",
+        "focus": 50,
+        "alt": "Aerial view over a futuristic neon megacity at night",
+        "hasIntro": true
+      }
+    ]
+  }
+]
