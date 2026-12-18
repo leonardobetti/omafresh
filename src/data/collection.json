@@ -62,5 +62,23 @@
         "alt": "Aerial view over a futuristic neon megacity at night"
       }
     ]
+  },
+  {
+    "id": "kurenai",
+    "name": "Kurenai",
+    "repo": "https://github.com/leonardobetti/omarchy-kurenai",
+    "installCmd": "omarchy theme install https://github.com/leonardobetti/omarchy-kurenai",
+    "light": true,
+    "background": "#fafafa",
+    "colors": ["#fafafa", "#f28c38", "#e85d24", "#d62828", "#9e1b32"],
+    "works": [
+      {
+        "id": "kurenai-crimson-fuji",
+        "name": "Crimson Fuji",
+        "source": "/home/leonardobetti/code/omarchy-kurenai/backgrounds/01-crimson-fuji.jpg",
+        "focus": 55,
+        "alt": "Sumi-e Mount Fuji and pagoda framed by crimson maple leaves and a vermilion sun"
+      }
+    ]
   }
 ]
