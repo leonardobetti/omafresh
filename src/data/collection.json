@@ -78,6 +78,13 @@
         "source": "/home/leonardobetti/code/omarchy-kurenai/backgrounds/01-crimson-fuji.jpg",
         "focus": 55,
         "alt": "Sumi-e Mount Fuji and pagoda framed by crimson maple leaves and a vermilion sun"
+      },
+      {
+        "id": "kurenai-pagoda-eaves",
+        "name": "Pagoda Eaves",
+        "source": "/home/leonardobetti/code/omarchy-kurenai/backgrounds/02-pagoda-eaves.jpg",
+        "focus": 62,
+        "alt": "Geometric crimson timber eaves and bronze wind bell of a Japanese pagoda against white sky"
       }
     ]
   }
