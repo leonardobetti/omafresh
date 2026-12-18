@@ -7,7 +7,7 @@ A full-screen 6K wallpaper & theme intro gallery for Omarchy color schemes, insp
 - **Runtime & Package Manager:** Bun
 - **Framework:** Vite + React 19 + TypeScript
 - **Routing:** TanStack Router (hash history for static deployment)
-- **Styling:** Tailwind CSS v4 + Manrope Variable
+- **Styling:** Tailwind CSS v4 + Overused Grotesk Variable
 - **Icons:** Tabler Icons
 - **Motion:** Motion (`motion/react`) with `prefers-reduced-motion` support
 

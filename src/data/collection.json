@@ -52,9 +52,17 @@
         "hasIntro": true
       },
       {
+        "id": "br-rain-alley",
+        "name": "Rain Alley",
+        "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/02-rain-alley.png",
+        "focus": 50,
+        "alt": "Neon-lit rain alley in deep cyberpunk teal and magenta tones",
+        "hasIntro": true
+      },
+      {
         "id": "br-megacity-aerial",
         "name": "Megacity Aerial",
-        "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/02-megacity-aerial.png",
+        "source": "/home/leonardobetti/code/omarchy-blade-runner-2099/backgrounds/03-megacity-aerial.png",
         "focus": 50,
         "alt": "Aerial view over a futuristic neon megacity at night",
         "hasIntro": true
